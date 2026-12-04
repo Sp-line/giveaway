@@ -1,0 +1,91 @@
+[default_language_version]
+python = "python3.14"
+
+
+[[repos]]
+repo = "https://github.com/pre-commit/pre-commit-hooks"
+rev = "v6.0.0"
+
+
+[[repos.hooks]]
+id = "end-of-file-fixer"
+
+
+[[repos.hooks]]
+id = "trailing-whitespace"
+
+
+[[repos.hooks]]
+id = "mixed-line-ending"
+args = [
+  "--fix=lf",
+]
+
+
+[[repos.hooks]]
+id = "check-json"
+
+
+[[repos.hooks]]
+id = "check-toml"
+
+
+[[repos.hooks]]
+id = "check-yaml"
+
+
+[[repos.hooks]]
+id = "check-added-large-files"
+
+
+[[repos.hooks]]
+id = "check-ast"
+
+
+[[repos.hooks]]
+id = "detect-private-key"
+
+
+[[repos.hooks]]
+id = "check-merge-conflict"
+
+
+[[repos.hooks]]
+id = "check-case-conflict"
+
+
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "v0.17.5"
+
+
+[[repos.hooks]]
+id = "ruff-check"
+args = [
+  "--fix",
+]
+
+types_or = [
+  "python",
+  "pyi",
+]
+
+
+[[repos.hooks]]
+id = "ruff-format"
+types_or = [
+  "python",
+  "pyi",
+]
+
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "mypy"
+name = "mypy"
+entry = "uv run --frozen mypy"
+language = "system"
+types = ["python"]
+exclude = "^app/alembic/"
