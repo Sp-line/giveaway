@@ -18,5 +18,82 @@ dev = [
     "prek>=0.6.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "pytest-env>=1.8.8",
     "ruff>=0.17.6",
+]
+
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+plugins = [
+    "pydantic.mypy"
+]
+exclude = [
+    "app/alembic",
+]
+
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--cov=app",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
+
+asyncio_mode = "auto"
+asyncio_default_test_loop_scope = "session"
+asyncio_default_fixture_loop_scope = "session"
+
+env = [
+    "APP_CONFIG__DB__HOST=localhost",
+    "APP_CONFIG__DB__PORT=5432",
+    "APP_CONFIG__DB__NAME=fake",
+    "APP_CONFIG__DB__USER=fake",
+    "APP_CONFIG__DB__PASSWORD=fake",
+]
+
+xfail_strict = true
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+sort = "-Cover"
+
+omit = [
+    "app/alembic/*",
+    "app/main.py",
+]
+
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
 ]
